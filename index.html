@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskPulse — Smart To-Do & Voice Reminder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Auth View (Sign In / Create Account) -->
+  <div id="auth-screen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <div class="logo-circle">✓</div>
+        <h1>TaskPulse</h1>
+        <p class="subtitle" data-i18n="authSubtitle">Organize tasks, set alarms & stay on schedule</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-signin" class="tab-btn active" data-i18n="signIn">Sign In</button>
+        <button id="tab-signup" class="tab-btn" data-i18n="createAccount">Create Account</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="name-group" class="form-group hidden">
+          <label for="auth-name" data-i18n="fullName">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Enter your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email" data-i18n="emailOrUser">Email or Username</label>
+          <input type="text" id="auth-email" required placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password" data-i18n="password">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </div>
+
+        <p id="auth-error" class="error-msg hidden"></p>
+
+        <button type="submit" id="auth-submit-btn" class="btn primary-btn full-width" data-i18n="signIn">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <button id="guest-btn" class="btn ghost-btn full-width" data-i18n="continueGuest">Continue as Guest (Local Mode)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App View -->
+  <div id="app-screen" class="app-container hidden">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-left">
+        <div class="logo-circle small">✓</div>
+        <span class="brand-title">TaskPulse</span>
+        <span id="live-clock" class="clock-badge">00:00:00</span>
+      </div>
+
+      <div class="nav-right">
+        <!-- Language Selector -->
+        <select id="language-select" class="control-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+        </select>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+
+        <!-- Notification Permission Button -->
+        <button id="notif-perm-btn" class="btn outline-btn small-btn" data-i18n="enableAlerts">Enable Alerts</button>
+
+        <!-- User Profile & Logout -->
+        <div class="user-pill">
+          <span id="user-display-name">User</span>
+          <button id="logout-btn" class="btn danger-text-btn" data-i18n="logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Column: Add Task & Audio Settings -->
+      <section class="panel left-panel">
+        <h2 data-i18n="addNewTask">Add New Task</h2>
+        <form id="task-form" class="task-form">
+          <div class="form-group">
+            <label for="task-title" data-i18n="taskTitle">Task Description</label>
+            <input type="text" id="task-title" required placeholder="e.g., Complete Java assignment" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-date" data-i18n="taskDate">Date</label>
+              <input type="date" id="task-date" required />
+            </div>
+            <div class="form-group">
+              <label for="task-time" data-i18n="taskTime">Time (Alarm)</label>
+              <input type="time" id="task-time" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-priority" data-i18n="priority">Priority</label>
+            <select id="task-priority">
+              <option value="high" data-i18n="high">High</option>
+              <option value="medium" selected data-i18n="medium">Medium</option>
+              <option value="low" data-i18n="low">Low</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn primary-btn full-width" data-i18n="addTaskBtn">+ Add Task & Set Alarm</button>
+        </form>
+
+        <hr class="divider" />
+
+        <!-- Sound & Notification Settings -->
+        <div class="sound-settings">
+          <h3 data-i18n="alarmTuneSettings">Notification Tune & Voice</h3>
+          
+          <div class="form-group">
+            <label for="tune-select" data-i18n="selectDefaultTune">Default Tunes (20 Built-in)</label>
+            <div class="tune-row">
+              <select id="tune-select"></select>
+              <button type="button" id="preview-tune-btn" class="btn outline-btn" data-i18n="testSound">Test</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-audio-input" data-i18n="uploadCustomMusic">Or Select Music from Device Storage</label>
+            <input type="file" id="custom-audio-input" accept="audio/*" class="file-input" />
+            <div id="custom-audio-info" class="custom-audio-badge hidden">
+              <span id="custom-audio-name">song.mp3</span>
+              <button type="button" id="clear-custom-audio" class="clear-btn" title="Remove custom audio">✕</button>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="voice-alert-toggle" checked />
+            <label for="voice-alert-toggle" data-i18n="voiceAlertLabel">Speak English voice alert ("Time is up! ...")</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Task List & Filters -->
+      <section class="panel right-panel">
+        <div class="list-header">
+          <div>
+            <h2 data-i18n="yourTasks">Your Scheduled Tasks</h2>
+            <p id="task-stats" class="stats-text">0 total • 0 pending • 0 completed</p>
+          </div>
+
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+            <button class="filter-btn" data-filter="pending" data-i18n="filterPending">Pending</button>
+            <button class="filter-btn" data-filter="completed" data-i18n="filterCompleted">Completed</button>
+          </div>
+        </div>
+
+        <div id="task-list" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Active Alarm Modal -->
+  <div id="alarm-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="alarm-pulse">⏰</div>
+      <h2 data-i18n="timeIsUp">Time is up!</h2>
+      <p id="alarm-task-title" class="alarm-task-text">Task Name</p>
+      <p id="alarm-task-time" class="alarm-time-sub">06:00 PM</p>
+      <div class="modal-actions">
+        <button id="snooze-alarm-btn" class="btn outline-btn" data-i18n="snoozeBtn">Snooze 5 Min</button>
+        <button id="stop-alarm-btn" class="btn primary-btn" data-i18n="completeStopBtn">Mark Done & Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="tunes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
